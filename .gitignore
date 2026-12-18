@@ -1,0 +1,14 @@
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Generated artifacts (produced by run_snacs.sh; not distributed with this repository)
+Step_1_SDG/sdg/
+Step_2_Preprocessing/encoded_pyg/
+Step_2_Preprocessing/codebert_final/
+Step_2_Preprocessing/*.pkl
+Step_2_Preprocessing/*.log
+Step_3_Teacher/teacher_cache/
+Step_4_Student/runs/
+*.pt
+*predictions*.csv
