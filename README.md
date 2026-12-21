@@ -126,32 +126,49 @@ non-vulnerable. The contracts were collected from five sources. Three are existi
 SmartBugs-wild datasets reported in [3], and the access-control benchmark of [4]. The other two were curated by
 the authors, from DeFiHackLabs [1] and from an unlabelled public Ethereum contract corpus [2].
 
+The class distribution of the merged dataset before preprocessing (847 records: 446 vulnerable, 401
+non-vulnerable):
+
 | Source | Vulnerable | Non-vulnerable |
 |---|---|---|
 | DeFiHackLabs [1] | 20 | — |
 | Public Ethereum contracts [2] | 158 | 189 |
-| CVE set [3] | 17 | — |
-| SmartBugs-wild [3] | 104 | 212 |
+| CVE set [3] | 18 | — |
+| SmartBugs-wild [3] | 102 | 212 |
 | Access-control benchmark [4] | 148 | — |
+| **Total** | **446** | **401** |
 
-These counts are before cross-source overlaps were resolved.
-
+**Collection.**
 - **DeFiHackLabs:** 25 reported incidents were examined. The 20 vulnerable contracts with documented
   access-control root causes and verified Solidity source code were retained.
 - **Public Ethereum corpus:** candidates were selected with Slither detectors for unprotected operations,
   transfers, upgrades and delegate calls, followed by Mythril reports for SWC-105, SWC-106, SWC-112 and SWC-124.
-  - Two authors inspected each candidate independently. A contract is labelled vulnerable only when both confirm
-    that an unauthorized caller can reach a state-changing operation.
-  - Rejected reports provide the non-vulnerable examples.
-- **Existing datasets:** only access-control cases with available source code were retained. Two incomplete
-  library cases were excluded from the CVE set.
+  Two authors inspected each candidate independently:
+  - a contract is labelled vulnerable only when both confirm that an unauthorized caller can reach a
+    state-changing operation;
+  - a contract is labelled non-vulnerable only when both independently inspect its externally reachable
+    state-changing operations and identify no unauthorized access.
+- **Existing datasets:** only access-control cases with available source code were retained.
+- **Cross-source overlap:** two contracts common to the CVE and SmartBugs-wild datasets are counted only in the
+  CVE set.
 
-The five sources were then merged:
-- source-level duplicates were removed and conflicting labels were reviewed manually;
-- a contract is labelled vulnerable when at least one access-control vulnerability is confirmed;
-- all retained contracts are flattened and produce SDGs;
-- contracts sharing the same normalised source, contract identity or encoded SDG are assigned to the same
-  partition.
+**Preprocessing.** Merging the five sources gives 847 records. The following were then removed:
+
+| Step | Records |
+|---|---|
+| Merged records | 847 |
+| Redundant records of files assigned both labels | −7 |
+| Contracts that fail to compile | −16 |
+| Duplicate records | −64 |
+| Records with unresolved label conflicts (excluded after manual review) | −7 |
+| **Final dataset** | **753** (394 vulnerable, 359 non-vulnerable) |
+
+- Conflicting labels were reviewed manually, and the labels of 7 retained contracts were revised.
+- A contract is labelled vulnerable when at least one access-control vulnerability is confirmed.
+- All retained contracts are flattened into single Solidity files and produce SDGs with SlithIR.
+- To reduce overlap between partitions, contracts sharing the same normalised source, contract identity or encoded
+  SDG representation are assigned to the same partition.
+- The contracts are split 524 / 108 / 121 into training, validation and test (69.6 : 14.3 : 16.1).
 
 ```
 Dataset/FINAL_CLEAN_DATASET/
